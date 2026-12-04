@@ -592,7 +592,7 @@ body::before {
   border-radius: 0;
   /* Feathered edges: the picture fades out on all four sides so it melts into the background.
      Raise --hero-feather for a softer, wider fade; lower it for crisper edges. */
-  --hero-feather: 14%;
+  --hero-feather: 2%;
   -webkit-mask-image:
     linear-gradient(to right, transparent, #000 var(--hero-feather), #000 calc(100% - var(--hero-feather)), transparent),
     linear-gradient(to bottom, transparent, #000 var(--hero-feather), #000 calc(100% - var(--hero-feather)), transparent);
@@ -738,7 +738,7 @@ body::after { filter: var(--bg-image-filter); }
   border-bottom: none;
   box-shadow: 0 4px 10px rgba(60, 40, 20, 0.12);
 }
-.top-bar::after {
+/* .top-bar::after {
   content: "";
   position: absolute;
   left: 0; right: 0; bottom: -14px;
@@ -747,7 +747,7 @@ body::after { filter: var(--bg-image-filter); }
   background-size: 320px 16px;
   filter: drop-shadow(0 3px 2px rgba(60, 40, 20, 0.12));
   pointer-events: none;
-}
+} */
 .top-bar .nav-btn, .top-bar .nav-btn:hover, .top-bar .nav-btn.is-active { color: var(--muted); }
 .top-bar .nav-btn:hover { color: var(--text); }
 .top-bar .nav-btn.is-active { color: var(--text); }
@@ -900,14 +900,14 @@ body::after { filter: var(--bg-image-filter); }
   border-top: none;
   margin-top: 30px;
 }
-.site-footer::before {
+/* .site-footer::before {
   content: "";
   position: absolute;
   left: 0; right: 0; top: -15px;
   height: 16px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='16' preserveAspectRatio='none'%3E%3Cpath d='M0,3.2 L0.0,3.2 L10.9,4.6 L16.7,11.3 L23.0,5.6 L27.5,3.1 L35.6,4.9 L43.8,6.5 L51.0,13.5 L58.4,8.9 L68.5,4.2 L73.5,12.9 L83.3,5.0 L88.6,10.9 L99.2,4.4 L109.8,12.6 L118.1,7.1 L122.8,2.5 L133.5,4.9 L142.5,5.1 L152.2,9.2 L158.3,4.1 L167.3,2.8 L172.9,8.7 L182.9,9.4 L188.8,13.0 L194.3,2.2 L200.2,7.3 L204.6,4.1 L211.2,8.9 L216.1,6.3 L226.3,13.8 L234.9,10.3 L243.0,3.7 L247.2,2.2 L257.6,10.4 L268.4,2.3 L276.8,7.8 L285.9,5.8 L296.9,2.9 L304.7,10.8 L315.0,10.8 L320.0,3.2 L320,16 L0,16 Z' fill='%23d9c8a4'/%3E%3C/svg%3E") repeat-x;
   background-size: 320px 16px;
-}
+} */
 .site-footer h2 {                      /* rubber-stamp heading */
   display: inline-block;
   color: var(--red);
@@ -1066,4 +1066,30 @@ body::after { filter: var(--bg-image-filter); }
 @media (max-width: 860px) {
   .page-header.hero .hero-grid { grid-template-columns: 1fr; }
   .page-header.hero .hero-art img { max-height: 48vh; }
+}
+
+/* ---------- Home page artwork carousel ---------- */
+.home-content { padding: clamp(20px, 4vw, 54px) 0 72px; }
+.home-scroll-cta { display: flex; width: fit-content; margin: 20px clamp(20px, 5vw, 72px) 0; }
+#stacks { scroll-margin-top: 100px; }
+.home-intro { padding: 0 clamp(20px, 5vw, 72px); margin: 0 auto 26px; }
+.home-intro .name { margin: 0; font-size: clamp(2.2rem, 1.2vw, 3.6rem); }
+.home-intro p { margin: 10px 0 0; color: var(--muted); font-size: 0.86rem; letter-spacing: 0.12em; }
+.carousel { position: relative; }
+.carousel-window { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-behavior: smooth; outline: none; }
+.carousel-window.is-repositioning { scroll-behavior: auto !important; }
+.carousel-window::-webkit-scrollbar { display: none; }
+.carousel-track { display: flex; align-items: center; gap: 0; width: max-content; padding: 10px 0 24px; }
+.carousel-item { flex: 0 0 auto; height: clamp(150px, 33vh, 320px); max-width: min(78vw, 760px); overflow: hidden; background: #f3f2ef; }
+.carousel-item img { display: block; width: auto; height: 100%; max-width: 100%; object-fit: contain; }
+.carousel-arrow { position: absolute; z-index: 2; top: 50%; display: grid; place-items: center; width: 42px; height: 64px; padding: 0; border: 0; background: transparent; color: #fff; font-family: Arial, sans-serif; font-size: 42px; font-weight: 300; line-height: 1; text-shadow: 0 1px 8px rgba(0,0,0,.75); cursor: pointer; transform: translateY(-50%); }
+.carousel-arrow:hover { opacity: .72; }
+.carousel-arrow:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.carousel-prev { left: clamp(6px, 2vw, 24px); }
+.carousel-next { right: clamp(6px, 2vw, 24px); }
+@media (max-width: 600px) {
+  .home-content { padding-top: 22px; }
+  .home-intro { margin-bottom: 18px; }
+  .carousel-item { height: clamp(130px, 33vh, 240px); }
+  .carousel-arrow { width: 34px; font-size: 36px; }
 }

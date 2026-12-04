@@ -3,52 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amozm.0905</title>
+  <title>Z. — Artist Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-  <!-- ========== TOP BAR — page buttons + profile picture (images/profile.png) ========== -->
+<body class="home-page">
   <nav class="top-bar" aria-label="Main">
     <div class="nav-links">
       <a class="nav-btn is-active" href="index.html" aria-current="page">Home</a>
+      <a class="nav-btn" href="about.html">About</a>
       <a class="nav-btn" href="games.html">Games</a>
       <a class="nav-btn" href="animations.html">Animations</a>
     </div>
     <a class="avatar" href="index.html" aria-label="Home"><img src="images/profile.png" alt="Profile picture"></a>
   </nav>
 
-  <!-- ========== HEADER — edit your name, email and tagline here ========== -->
-  <header class="site-header hero">
-    <div class="hero-grid">
-    <div class="header-inner">
-      <h1 class="name">Z. - Artist Portfolio</h1>
-      <a class="cta-btn" href="games.html">My Game Projects <span aria-hidden="true">→</span></a>
-      <a class="email" href="mailto:zijinmurong@gmail.com">zijinmurong@gmail.com</a>
-      <div class="tagline"><span class="tape" aria-hidden="true"></span>
-        <p>Z. does art, game design, fan behavior…</p>
-        <p>I value queerness in design.</p>
-        <p class="motto">Destabilize.<br>Liberate.<br>Reconstruct.</p>
-        <p>Welcome to my Portfolio.</p>
-      </div>
-    </div>
+  <main class="home-content">
+    <section class="home-intro" aria-labelledby="home-title">
+      <h1 id="home-title" class="name">Zijin Murong - Selected Work</h1>
+      <p>Art, games, animation, and ideas in progress.</p>
+    </section>
 
-    <!-- Right-side pictures: use your own PNGs (edges fade into the background) -->
-    <!-- Rotating pictures: add or remove <img> lines — they cross-fade in this order,
-         each one showing for about 5 seconds (change HERO_SECONDS in script.js). -->
-    <div class="hero-art">
-      <img src="images/hero.png" alt="Featured artwork">
-      <img src="images/hero-2.png" alt="Featured artwork">
-      <img src="images/hero-3.PNG" alt="Featured artwork">
-      <img src="images/hero-4.PNG" alt="Featured artwork">
-      <img src="images/hero-5.PNG" alt="Featured artwork">
-    </div>
-    </div>
-    <div class="scroll-hint" aria-hidden="true"><span></span></div>
-  </header>
+    <section class="carousel-section" aria-label="Featured artwork">
+      <div class="carousel" data-carousel>
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Scroll images left">‹</button>
+        <div class="carousel-window" tabindex="0" aria-label="Scrollable artwork gallery">
+          <div class="carousel-track"></div>
+        </div>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Scroll images right">›</button>
+      </div>
+    </section>
+    <a class="cta-btn home-scroll-cta" href="#stacks">Scroll down for more <span aria-hidden="true">↓</span></a>
+  </main>
+
+  <script src="carousel-data.js"></script>
+  <script src="carousel.js"></script>
+
+<!-- 
+  <div class="scroll-hint" aria-hidden="true"><span></span></div> -->
+  <!-- </header> -->
 
   <!-- ========== PORTFOLIO STACKS — edit the list in portfolio-data.js ========== -->
   <main id="stacks" class="stacks" aria-label="Portfolio"></main>

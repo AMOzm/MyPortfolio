@@ -23,7 +23,6 @@ window.PORTFOLIO = [
       "images/project1-7.png",
       "images/project1-8.png",
       "images/project1-9.png",
-      "images/project1-10.png",
     ],
   },
   {

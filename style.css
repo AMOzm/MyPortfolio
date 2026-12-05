@@ -367,6 +367,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   --bg-fade-top: 0.8;          /* image visibility at the top of the screen */
   --bg-fade-bottom: 0.1;       /* image visibility at the bottom of the screen */
 }
+
 body::after {
   content: "";
   position: fixed;

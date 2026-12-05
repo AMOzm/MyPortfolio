@@ -1081,8 +1081,8 @@ body::after { filter: var(--bg-image-filter); }
 .carousel-window.is-repositioning { scroll-behavior: auto !important; }
 .carousel-window::-webkit-scrollbar { display: none; }
 .carousel-track { display: flex; align-items: center; gap: 0; width: max-content; padding: 0; }
-.carousel-item { display: flex; flex: 0 0 auto; justify-content: center; height: clamp(150px, 33vh, 320px); max-width: min(78vw, 760px); overflow: hidden; background: #f3f2ef; }
-.carousel-item img { display: block; flex: none; width: auto; height: 100%; max-width: none; object-fit: contain; }
+.carousel-item { display: flex; flex: 0 0 auto; justify-content: center; height: var(--carousel-height, clamp(150px, 33vh, 320px)); max-width: min(78vw, 760px); overflow: hidden; background: #f3f2ef; }
+.carousel-item img { display: block; flex: none; width: auto; height: var(--carousel-height, clamp(150px, 33vh, 320px)); max-width: none; object-fit: contain; }
 .carousel-arrow { position: absolute; z-index: 2; top: 50%; display: grid; place-items: center; width: 42px; height: 64px; padding: 0; border: 0; background: transparent; color: #fff; font-family: Arial, sans-serif; font-size: 42px; font-weight: 300; line-height: 1; text-shadow: 0 1px 8px rgba(0,0,0,.75); cursor: pointer; transform: translateY(-50%); }
 .carousel-arrow:hover { opacity: .72; }
 .carousel-arrow:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
@@ -1091,6 +1091,6 @@ body::after { filter: var(--bg-image-filter); }
 @media (max-width: 600px) {
   .home-content { padding-top: 22px; }
   .home-intro { margin-bottom: 18px; }
-  .carousel-item { height: clamp(130px, 33vh, 240px); }
+  .carousel-item { --carousel-height: clamp(130px, 33vh, 240px); }
   .carousel-arrow { width: 34px; font-size: 36px; }
 }

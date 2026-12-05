@@ -1091,6 +1091,7 @@ body::after { filter: var(--bg-image-filter); }
 @media (max-width: 600px) {
   .home-content { padding-top: 22px; }
   .home-intro { margin-bottom: 18px; }
-  .carousel-item { --carousel-height: clamp(130px, 33vh, 240px); }
+  .carousel-item { --carousel-height: clamp(130px, 33vh, 240px); width: min(78vw, 760px); }
+  .carousel-item img { width: 100%; object-fit: cover; }
   .carousel-arrow { width: 34px; font-size: 36px; }
 }

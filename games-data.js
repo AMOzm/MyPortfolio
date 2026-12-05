@@ -65,6 +65,7 @@ window.PORTFOLIO = [
       "images/games/game3-5.png",
       "images/games/game3-6.png",
       "images/games/game3-7.png",
+      "images/games/game3-8.png",
     ],
   },
 ];
